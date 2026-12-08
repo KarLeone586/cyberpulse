@@ -5,3 +5,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 [hidden]{display:none!important}
+
+.price-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 8px}.price-group .old-price{font-size:13px;color:#879198;text-decoration:line-through;white-space:nowrap}.sale-label{font-size:12px;font-weight:700;color:#c8ff31;white-space:nowrap}.detail-price{margin:22px 0}.product-bottom>.price-group{flex:1;min-width:0}
+
+.hero-live-price{margin:10px 0}.hero-live-price .price{font:600 24px Arial,sans-serif;color:#c8ff31}.hero-live-price .old-price{font-size:13px;color:#b4babb}.hero-live-price .sale-label{font-size:12px;color:#c8ff31}
