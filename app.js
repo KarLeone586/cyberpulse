@@ -38,7 +38,7 @@ function normalize(p,previous={}){
 }
 async function init(){
  try{
-  const local=await fetch('products.json');if(!local.ok)throw Error('Каталог недоступен');state.products=await local.json();render();
+  const local=await fetch('products.json?v=67106',{cache:'no-store'});if(!local.ok)throw Error('Каталог недоступен');state.products=await local.json();render();
   try{
    const response=await fetch('https://cyberpulse-api-production.up.railway.app/api/products',{cache:'no-store',signal:AbortSignal.timeout(30000)});
    if(!response.ok)throw Error('API unavailable');const payload=await response.json();const incoming=Array.isArray(payload)?payload:payload.products||payload.data;
