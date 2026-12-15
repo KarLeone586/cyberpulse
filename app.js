@@ -21,7 +21,9 @@ function checkout(){
  if(!Object.keys(state.cart).length){toast('Добавьте товары в корзину');return}
  try {
   localStorage.setItem('checkoutCart',JSON.stringify(Object.entries(state.cart).map(([id,quantity])=>({id:Number(id),quantity}))));
-  localStorage.setItem('checkoutProducts',JSON.stringify(Object.keys(state.cart).map(id=>{const p=product(id);return {id:Number(p.id),name:p.name,price_usd:price(p),img:'assets/product-'+p.id+'.webp'}})));
+  const snapshot=Object.keys(state.cart).map(id=>{const p=product(id);return {id:Number(p.id),name:p.name,price_usd:price(p),img:p.image||'assets/product-'+p.id+'.webp'}});
+  try{localStorage.setItem('checkoutProducts',JSON.stringify(snapshot))}
+  catch(error){if(error.name!=='QuotaExceededError')throw error;localStorage.setItem('checkoutProducts',JSON.stringify(snapshot.map(p=>({...p,img:'assets/product-'+p.id+'.webp'}))))}
   localStorage.setItem('checkoutCurrency','USD');
   location.href='checkout.html';
  } catch { toast('Не удалось подготовить заказ. Разрешите хранение данных в браузере.'); }
