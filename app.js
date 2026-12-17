@@ -45,8 +45,8 @@ async function init(){
    const response=await fetch('https://cyberpulse-api-production.up.railway.app/api/products',{cache:'no-store',signal:AbortSignal.timeout(30000)});
    if(!response.ok)throw Error('API unavailable');const payload=await response.json();const incoming=Array.isArray(payload)?payload:payload.products||payload.data;
    if(!Array.isArray(incoming))throw Error('Invalid catalog');
-   const order=state.products.map(p=>p.id).filter(id=>id!=='67106');
-   order.splice(1,0,'67106'); // Pixel 10 Pro in the first catalog row
+   const featuredIds=['1','67106','59783','59904','60025','59662','59541','59420'];
+   const order=[...featuredIds,...state.products.map(p=>p.id).filter(id=>!featuredIds.includes(id))];
    state.products=incoming.filter(p=>p.is_active!==false).map(p=>normalize(p,state.products.find(o=>o.id===String(p.id)))).filter(p=>Number.isFinite(p.price_usd)&&p.price_usd>=0);
    state.products.sort((a,b)=>(order.includes(a.id)?order.indexOf(a.id):999)-(order.includes(b.id)?order.indexOf(b.id):999));
   }catch{toast('Каталог временно из сохранённой копии. Цены уточнит менеджер.');}
